@@ -1,17 +1,19 @@
 package world.homans.gizmo.elements;
 
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.physics.box2d.World;
 
 public class BallElement extends FieldElement {
 
     /**
-     * Construct a FieldElement with given position and the World it spawns.
+     * Construct a FieldElement with the given position, texture and the World it spawns.
      *
-     * @param world world
-     * @param cx    x position
-     * @param cy    y position
+     * @param world   world
+     * @param texture texture
+     * @param cx      x position
+     * @param cy      y position
      */
-    public BallElement(World world, float cx, float cy) {
-        super(world, cx, cy);
+    public BallElement(World world, Texture texture, float cx, float cy) {
+        super(world, texture, cx, cy);
     }
 }

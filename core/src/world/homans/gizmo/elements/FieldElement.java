@@ -1,24 +1,29 @@
 package world.homans.gizmo.elements;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.physics.box2d.World;
-import world.homans.gizmo.Field;
-import world.homans.gizmo.TextureStorage;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import world.homans.gizmo.stage.FieldStage;
 
 import java.util.Collection;
 
 /**
  * Abstract superclass of all elements in a pinball field.
+ * All FieldElements act as an Actor.
  */
-public abstract class FieldElement {
+public abstract class FieldElement extends Actor {
 
     /** The Box2D world the element is in. */
     World box2dWorld;
 
     /** The body representing the element in the Box2D world. */
     Body box2dBody;
+
+    /** Texture used by the asset. */
+    Texture texture;
 
     /** Element ID to be represented in a game save file. */
     String elementID;
@@ -27,14 +32,16 @@ public abstract class FieldElement {
     float cx, cy;
 
     /**
-     * Construct a FieldElement with the given position and the World it spawns.
+     * Construct a FieldElement with the given position, texture and the World it spawns.
      *
-     * @param world world
-     * @param cx x position
-     * @param cy y position
+     * @param world   world
+     * @param texture texture
+     * @param cx      x position
+     * @param cy      y position
      */
-    public FieldElement(World world, float cx, float cy) {
+    public FieldElement(World world, Texture texture, float cx, float cy) {
         this.box2dWorld = world;
+        this.texture = texture;
         this.cx = cx;
         this.cy = cy;
     }
@@ -51,7 +58,7 @@ public abstract class FieldElement {
     /**
      * Called on every update from Field.tick. Subclasses can override to perform additional processing.
      */
-    public void tick(Field field) {
+    public void tick(FieldStage fieldStage) {
 
     }
 
@@ -59,7 +66,7 @@ public abstract class FieldElement {
      * Called when a ball collides with a Body in this element. The default implementation does nothing (allowing objects to bounce
      * off each other normally), subclasses can override (e.g. to apply extra force)
      */
-    public void handleCollision(Body ball, Body bodyHit, Field field) {
+    public void handleCollision(Body ball, Body bodyHit, FieldStage fieldStage) {
 
     }
 
@@ -78,11 +85,18 @@ public abstract class FieldElement {
     }
 
     /**
-     * Draw this element with the given SpriteBatch, texture will be extract from the textureStorage.
+     * Draw this element with the given SpriteBatch.
      */
-    public void draw(SpriteBatch batch, TextureStorage textureStorage) {
-        String elementName = this.getClass().getSimpleName();
-        Texture texture = textureStorage.getTexture(elementName);
+    public void draw(SpriteBatch batch) {
+        batch.draw(texture, cx, cy);
+    }
+
+    /**
+     * Draw this element with the given SpriteBatch.
+     */
+    @Override
+    public void draw(Batch batch, float parentAlpha) {
+        super.draw(batch, parentAlpha);
         batch.draw(texture, cx, cy);
     }
 }
