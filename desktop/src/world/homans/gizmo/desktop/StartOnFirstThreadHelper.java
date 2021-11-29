@@ -54,9 +54,9 @@ public class StartOnFirstThreadHelper {
      * <pre>
      * public static void main(String... args) {
      * 	if (StartOnFirstThreadHelper.startNewJvmIfRequired()) {
-     * 		return; // don't execute any code
+     * 		return; // Don't execute any code.
      * 	}
-     * 	// the actual main method code
+     * 	// The actual main method code...
      * }
      * </pre>
      *

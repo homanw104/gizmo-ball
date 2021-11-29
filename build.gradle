@@ -1,5 +1,4 @@
 buildscript {
-    
 
     repositories {
         mavenLocal()
@@ -9,7 +8,6 @@ buildscript {
         google()
     }
     dependencies {
-        
 
     }
 }
@@ -21,12 +19,12 @@ allprojects {
     ext {
         appName = "gizmo-ball"
         gdxVersion = '1.10.1-SNAPSHOT'
+        lwjgl3Version = '3.3.0-SNAPSHOT'
         roboVMVersion = '2.3.12'
         box2DLightsVersion = '1.5'
         ashleyVersion = '1.7.3'
         aiVersion = '1.8.2'
         gdxControllersVersion = '2.1.0'
-        lwjgl3Version = '3.3.0-SNAPSHOT'
     }
 
     repositories {
@@ -42,7 +40,6 @@ allprojects {
 project(":desktop") {
     apply plugin: "java-library"
 
-
     dependencies {
         implementation project(":core")
         api "com.badlogicgames.gdx:gdx-backend-lwjgl:$gdxVersion"
@@ -52,12 +49,15 @@ project(":desktop") {
         api "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
         api "com.badlogicgames.gdx:gdx-tools:$gdxVersion"
         api "com.badlogicgames.gdx-controllers:gdx-controllers-desktop:$gdxControllersVersion"
+
         compile ("com.badlogicgames.gdx:gdx-tools:$gdxVersion") {
             exclude group: 'com.badlogicgames.gdx', module: 'gdx-backend-lwjgl'
         }
-        //Include LWJGL3 Backend
+
+        // Include LWJGL3 Backend.
         implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
-        //Override LWJGL3 version
+
+        // Override LWJGL3 version.
         implementation "org.lwjgl:lwjgl:$lwjgl3Version"
         implementation "org.lwjgl:lwjgl:$lwjgl3Version:natives-linux"
         implementation "org.lwjgl:lwjgl:$lwjgl3Version:natives-linux-arm32"
@@ -99,7 +99,7 @@ project(":desktop") {
         implementation "org.lwjgl:lwjgl-openal:$lwjgl3Version:natives-windows"
         implementation "org.lwjgl:lwjgl-openal:$lwjgl3Version:natives-windows-x86"
 
-        //Additional LWJGL3 modules
+        // Additional LWJGL3 modules.
         implementation "org.lwjgl:lwjgl-tinyfd:$lwjgl3Version"
         implementation "org.lwjgl:lwjgl-tinyfd:$lwjgl3Version:natives-linux"
         implementation "org.lwjgl:lwjgl-tinyfd:$lwjgl3Version:natives-linux-arm32"
@@ -114,13 +114,11 @@ project(":desktop") {
 project(":core") {
     apply plugin: "java-library"
 
-
     dependencies {
         api "com.badlogicgames.gdx:gdx:$gdxVersion"
         api "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
         api "com.badlogicgames.gdx:gdx-bullet:$gdxVersion"
         api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
         api "com.badlogicgames.gdx-controllers:gdx-controllers-core:$gdxControllersVersion"
-        
     }
 }

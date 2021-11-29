@@ -1,4 +1,4 @@
-sourceCompatibility = 1.7
+sourceCompatibility = 11
 sourceSets.main.java.srcDirs = [ "src/" ]
 sourceSets.main.resources.srcDirs = ["../core/assets"]
 
@@ -6,12 +6,11 @@ project.ext.mainClassName = "world.homans.gizmo.desktop.DesktopLauncher"
 project.ext.assetsDir = new File("../core/assets")
 
 task run(dependsOn: classes, type: JavaExec) {
-//    jvmArgs = ['-XstartOnFirstThread']
     main = project.mainClassName
     classpath = sourceSets.main.runtimeClasspath
     standardInput = System.in
     workingDir = project.assetsDir
-    ignoreExitValue = true
+//    ignoreExitValue = true
 }
 
 task debug(dependsOn: classes, type: JavaExec) {
@@ -19,7 +18,7 @@ task debug(dependsOn: classes, type: JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     standardInput = System.in
     workingDir = project.assetsDir
-    ignoreExitValue = true
+//    ignoreExitValue = true
     debug = true
 }
 

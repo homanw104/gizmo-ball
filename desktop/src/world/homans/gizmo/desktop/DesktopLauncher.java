@@ -6,15 +6,15 @@ import world.homans.gizmo.GizmoBallGame;
 
 public class DesktopLauncher {
 
-	public static void main (String[] arg) {
+    public static void main(String[] arg) {
 
-		if (StartOnFirstThreadHelper.startNewJvmIfRequired()) {
-     		return; // don't execute any code
-     	}
+        if (StartOnFirstThreadHelper.startNewJvmIfRequired()) {
+            return; // Don't execute any code.
+        }
 
-		Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
-		config.setTitle("Gizmo Ball");
-		config.setWindowedMode(1200,600);
-		new Lwjgl3Application(new GizmoBallGame(), config);
-	}
+        Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
+        config.setTitle("Gizmo Ball");
+        config.setWindowedMode(960, 540);
+        new Lwjgl3Application(new GizmoBallGame(), config);
+    }
 }
